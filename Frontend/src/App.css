@@ -1,0 +1,39 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. Responsive Root Baselines */
+html, body {
+    width: 100%;
+    /* Prevents unwanted horizontal scrolling on tiny mobile screens */
+    overflow-x: hidden; 
+    /* Sets up modern fluid typography baseline */
+    font-size: 16px; 
+    height: 100vh;
+  overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    body {
+        font-size: 15px; /* Subtle scale down for text elements */
+    }
+
+    .app-container {
+        flex-direction: column;
+    }
+}
+
+/* Styles for Mobile Phones (Widths below 768px) */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+    }
+    
+    /* Force sidebars to collapse or stretch full width on mobile viewports */
+    .sidebar {
+        width: 100% !important;
+        height: auto !important;
+    }
+}
