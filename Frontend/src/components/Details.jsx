@@ -244,7 +244,15 @@ dispatch(
           <div className="flex items-center border rounded-lg px-2! w-xl border-gray-400">
             <input
               type={visibility ? "text" : "password"}
-              {...register("password")}
+              {...register("password", {
+                onBlur: handleSubmit(handleAutoSave),
+              })}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  e.currentTarget.blur();
+                }
+              }}
               className="bg-[#090d16] h-9 rounded-tl-lg flex-1 rounded-bl-lg text-white font-mono border-none outline-none px-2.5"
             />
             <button
@@ -273,7 +281,15 @@ dispatch(
           <div className="flex items-center border rounded-lg px-2! w-xl border-gray-400">
             <input
               type="text"
-              {...register("website")}
+              {...register("website", {
+                onBlur: handleSubmit(handleAutoSave),
+              })}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  e.currentTarget.blur();
+                }
+              }}
               className="bg-[#090d16] h-9 rounded-tl-lg flex-1 rounded-bl-lg text-white font-mono border-none outline-none px-2.5"
             />
             <button

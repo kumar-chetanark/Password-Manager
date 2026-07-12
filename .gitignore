@@ -30,3 +30,5 @@ Frontend/node_modules/
 # Block environment files inside both subfolders
 Backend/.env
 Frontend/.env
+
+.vite/

@@ -1,16 +1,67 @@
-# React + Vite
+# Password Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A full-stack password vault app for storing and organizing login credentials, built with the MERN stack.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Add, view, and organize saved credentials (site name, username, password, website, category)
+- Mark items as favorites for quick access
+- Generate passwords via a built-in generator component
+- Persists data in MongoDB through a REST API
 
-## React Compiler
+## Tech Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Frontend**
+- React (Vite)
+- Redux Toolkit for state management
+- React Hook Form for form handling
+- Tailwind CSS
+- React Toastify for notifications
+- FontAwesome icons
 
-## Expanding the ESLint configuration
+**Backend**
+- Node.js + Express
+- MongoDB with Mongoose
+- CORS + dotenv for config
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Project Structure
+
+```
+Password-Manager/
+├── Frontend/     # React + Vite app
+└── Backend/      # Express API + MongoDB models
+```
+
+## Run it locally
+
+**Backend**
+```bash
+cd Backend
+npm install
+# create a .env file with MONGO_URI and PORT
+npm start
+```
+
+**Frontend**
+```bash
+cd Frontend
+npm install
+npm run dev
+```
+
+## Current limitations (being actively addressed)
+
+- No user authentication yet — the vault isn't tied to individual users
+- Passwords are stored as plain text, not encrypted
+- No login/session handling
+
+## Roadmap (v2)
+
+- [ ] Add real user authentication (signup/login)
+- [ ] Encrypt stored passwords instead of storing plain text
+- [ ] Add proper session/token handling
+- [ ] Deploy live with a production database
+
+## Status
+
+Actively being upgraded from a working prototype into a proper resume-ready project (auth + encryption + deployment).
